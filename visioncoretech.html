@@ -1,0 +1,4043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionCore Technologies | Engineering Intelligence. Offline.</title>
+    
+    <!-- Meta Tags for SEO and Social Sharing -->
+    <meta name="description" content="VisionCore Technologies - Engineering intelligent offline solutions for security, gaming, education, and healthcare. Based in Uganda.">
+    <meta name="keywords" content="AI technology, offline AI, Uganda tech company, CCTV cameras, gaming servers, medical screening, education technology">
+    <meta name="author" content="VisionCore Technologies">
+    <meta property="og:title" content="VisionCore Technologies">
+    <meta property="og:description" content="Engineering Intelligence. Offline.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://visioncore.tech">
+    <meta property="og:image" content="https://visioncore.tech/images/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/artificial-intelligence.png">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/color/96/000000/artificial-intelligence.png">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <style>
+        :root {
+            --primary: #00f3ff;
+            --secondary: #9d4edd;
+            --accent: #ff006e;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --gray: #1a1a2e;
+            --light: #f8f9fa;
+            --glass: rgba(255, 255, 255, 0.05);
+            --neon-glow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --border-radius: 12px;
+        }
+
+        .light-mode {
+            --primary: #0066cc;
+            --secondary: #7b1fa2;
+            --accent: #d32f2f;
+            --dark: #f5f5f7;
+            --darker: #ffffff;
+            --gray: #e8e8e8;
+            --light: #121212;
+            --glass: rgba(0, 0, 0, 0.05);
+            --neon-glow: 0 0 10px rgba(0, 102, 204, 0.3);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        /* Header Updates */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: var(--transition);
+            backdrop-filter: blur(15px);
+            background-color: rgba(10, 10, 15, 0.85);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        header.scrolled {
+            padding: 18px 0;
+            background-color: rgba(5, 5, 8, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .light-mode header {
+            background-color: rgba(255, 255, 255, 0.92);
+            border-bottom: 1px solid rgba(0, 102, 204, 0.1);
+        }
+
+        .light-mode header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo span {
+            color: var(--light);
+            transition: var(--transition);
+        }
+
+        .logo i {
+            text-shadow: var(--neon-glow);
+            animation: pulse 2s infinite;
+            font-size: 2.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--gray);
+            border: 2px solid var(--primary);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: var(--transition);
+            margin-left: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg) scale(1.1);
+            box-shadow: var(--neon-glow);
+        }
+
+        .theme-toggle:hover::before {
+            opacity: 0.2;
+        }
+
+        .theme-toggle i {
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 10px;
+            transition: var(--transition);
+            border-radius: 8px;
+        }
+
+        .mobile-menu-btn:hover {
+            background: var(--glass);
+        }
+
+        /* Hero Section Updates */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+            z-index: 10;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeInUp 1s ease;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 50px;
+            color: #ccc;
+            animation: fadeInUp 1s ease 0.2s both;
+            min-height: 70px;
+            font-weight: 300;
+        }
+
+        .typing-text {
+            color: var(--primary);
+            font-weight: 700;
+            border-right: 3px solid var(--primary);
+            animation: blink 0.7s infinite;
+            padding-right: 8px;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+            flex-wrap: wrap;
+        }
+
+        /* Button Updates */
+        .btn {
+            padding: 18px 45px;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+            gap: 12px;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 243, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: 0 5px 20px rgba(0, 243, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-8px);
+        }
+
+        .btn i {
+            font-size: 1.2rem;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(60px);
+            animation: float 25s infinite linear;
+            pointer-events: none;
+        }
+
+        .floating-1 {
+            background: radial-gradient(circle, var(--primary), transparent);
+            top: 10%;
+            left: 5%;
+        }
+
+        .floating-2 {
+            background: radial-gradient(circle, var(--secondary), transparent);
+            top: 60%;
+            right: 8%;
+            animation-delay: -7s;
+            animation-duration: 30s;
+        }
+
+        .floating-3 {
+            background: radial-gradient(circle, var(--accent), transparent);
+            bottom: 20%;
+            left: 15%;
+            animation-delay: -15s;
+            animation-duration: 35s;
+        }
+
+        /* Section Headers Update */
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .section-header p {
+            color: #aaa;
+            max-width: 800px;
+            margin: 30px auto 0;
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+
+        /* Vision Cards Update */
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .vision-card {
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(157, 78, 221, 0.1));
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .vision-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .vision-card:hover::before {
+            opacity: 1;
+        }
+
+        .vision-icon {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            transition: var(--transition);
+            height: 80px;
+            width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        .vision-card:hover .vision-icon {
+            transform: rotateY(180deg) scale(1.2);
+            background: rgba(0, 243, 255, 0.2);
+        }
+
+        .vision-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .vision-card p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Products Grid Update */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--dark), var(--gray));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 243, 255, 0.1), rgba(157, 78, 221, 0.1));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image::before {
+            opacity: 1;
+        }
+
+        .product-image i {
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.9;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .product-card:hover .product-image i {
+            transform: scale(1.3) rotate(10deg);
+            opacity: 1;
+        }
+
+        .product-content {
+            padding: 35px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-content h3 {
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .product-content p {
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .product-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .spec-tag {
+            background: rgba(0, 243, 255, 0.15);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+
+        .spec-tag:hover {
+            background: rgba(0, 243, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Catalog Updates */
+        .catalog-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 60px;
+            padding: 30px;
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(15px);
+        }
+
+        .catalog-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: var(--gray);
+            border: none;
+            color: var(--light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            box-shadow: 0 5px 20px rgba(0, 243, 255, 0.3);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .search-sort-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            flex: 1;
+            max-width: 600px;
+            justify-content: flex-end;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px 15px 55px;
+            background: var(--gray);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .sort-select {
+            padding: 15px 20px;
+            background: var(--gray);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: var(--light);
+            font-size: 1rem;
+            min-width: 200px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Exo 2', sans-serif;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2300f3ff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 12px;
+            padding-right: 50px;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .catalog-item {
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .catalog-item:hover {
+            transform: translateY(-12px) rotateX(5deg);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .catalog-item-image {
+            height: 220px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .catalog-item-image i {
+            font-size: 4.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .catalog-item:hover .catalog-item-image i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .catalog-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .popular-badge {
+            background: var(--primary);
+            color: var(--dark);
+            left: 20px;
+            right: auto;
+        }
+
+        .catalog-item-content {
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .catalog-item-content h4 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .catalog-item-content p {
+            color: #aaa;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .catalog-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Testimonials Update */
+        .testimonials-slider {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+        }
+
+        .testimonials-container {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .testimonial-card {
+            min-width: 100%;
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            padding: 60px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: bold;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .testimonial-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .testimonial-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 35px;
+            color: #ddd;
+            line-height: 1.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+
+        .testimonial-role {
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-rating {
+            margin-top: 20px;
+            color: #ffd700;
+            font-size: 1.5rem;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .slider-btn {
+            background: var(--gray);
+            border: 2px solid var(--primary);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .slider-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: scale(1.1);
+            box-shadow: var(--neon-glow);
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gray);
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* News Section Update */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 40px;
+        }
+
+        .news-card {
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .news-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.3), transparent);
+            z-index: 1;
+        }
+
+        .news-image i {
+            font-size: 4.5rem;
+            color: white;
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .news-card:hover .news-image i {
+            transform: scale(1.2);
+        }
+
+        .news-content {
+            padding: 35px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-content h4 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            line-height: 1.4;
+        }
+
+        .news-date {
+            color: #aaa;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .news-date i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .news-content p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            flex: 1;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 15px;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .read-more:hover {
+            gap: 20px;
+            transform: translateX(5px);
+        }
+
+        /* Team Section Update */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .team-card {
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .team-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-avatar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .team-card:hover .team-avatar::before {
+            transform: translateX(100%);
+        }
+
+        .team-card h4 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .team-role {
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            background: rgba(157, 78, 221, 0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .team-bio {
+            color: #ccc;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .team-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--gray);
+            color: var(--light);
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 1.3rem;
+            border: 2px solid transparent;
+        }
+
+        .team-social a:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-8px) scale(1.1);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.3);
+        }
+
+        /* Contact Section Update */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+        }
+
+        .contact-form {
+            background: var(--glass);
+            padding: 50px;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-control::placeholder {
+            color: #888;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .select-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2300f3ff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 12px;
+            padding-right: 50px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-card {
+            background: var(--glass);
+            padding: 35px;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .info-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .contact-details p {
+            margin-bottom: 12px;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-details i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            width: 24px;
+        }
+
+        .contact-details a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        #map {
+            height: 350px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+            background: var(--gray);
+        }
+
+        /* Footer Update */
+        footer {
+            background: var(--darker);
+            padding: 100px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 60px;
+            margin-bottom: 70px;
+        }
+
+        .footer-about {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo i {
+            font-size: 2.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        .footer-about p {
+            color: #aaa;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .footer-contact p {
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-contact i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        .footer-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-contact a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--gray);
+            color: var(--light);
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 1.3rem;
+            border: 2px solid transparent;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .footer-links h4 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-links li {
+            transition: var(--transition);
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+
+        .footer-links a::before {
+            content: '›';
+            color: var(--primary);
+            font-weight: bold;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+
+        .newsletter-form {
+            margin-top: 25px;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--gray);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--light);
+            margin-bottom: 15px;
+            font-family: 'Exo 2', sans-serif;
+            transition: var(--transition);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #777;
+            font-size: 1.1rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+            z-index: 1000;
+            font-size: 1.5rem;
+            border: 2px solid var(--primary);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: transparent;
+            color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Modal Updates */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            animation: modalFadeIn 0.4s ease;
+        }
+
+        .modal-content {
+            background: var(--dark);
+            max-width: 1000px;
+            width: 100%;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.5);
+            position: relative;
+            animation: modalSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(157, 78, 221, 0.1));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 2.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .modal-tabs {
+            display: flex;
+            background: var(--gray);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 20px 30px;
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex: 1;
+            text-align: center;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 40px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.3), transparent);
+        }
+
+        .modal-image i {
+            font-size: 7rem;
+            color: white;
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            padding: 25px 35px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transform: translateX(400px);
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid var(--primary);
+            max-width: 400px;
+        }
+
+        .success-message.show {
+            transform: translateX(0);
+        }
+
+        .success-message i {
+            font-size: 2rem;
+            animation: bounce 0.5s ease infinite alternate;
+        }
+
+        .success-message span {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            75% {
+                transform: translateY(20px) rotate(-5deg);
+            }
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-60px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                border-color: var(--primary);
+            }
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        /* AOS Custom Animations */
+        [data-aos] {
+            pointer-events: none;
+        }
+
+        [data-aos].aos-animate {
+            pointer-events: auto;
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+
+        .loader-inner {
+            width: 100%;
+            height: 100%;
+            border: 4px solid transparent;
+            border-top-color: var(--primary);
+            border-bottom-color: var(--secondary);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+        }
+
+        .loader-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        /* Statistics Counter */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        .stat-text {
+            color: #ccc;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+            
+            .section-header h2 {
+                font-size: 3rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed;
+                top: 100px;
+                left: 0;
+                width: 100%;
+                background: rgba(5, 5, 8, 0.98);
+                flex-direction: column;
+                padding: 30px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                backdrop-filter: blur(15px);
+                gap: 20px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                z-index: 999;
+            }
+            
+            .light-mode .nav-links {
+                background: rgba(255, 255, 255, 0.98);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links a {
+                font-size: 1.2rem;
+                padding: 15px 0;
+                text-align: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .catalog-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-sort-container {
+                max-width: 100%;
+            }
+
+            .search-box {
+                min-width: auto;
+            }
+
+            .products-grid,
+            .news-grid,
+            .team-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .section-header p {
+                font-size: 1.1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal-tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab-btn {
+                flex: 1 0 calc(50% - 10px);
+                padding: 15px;
+                font-size: 1rem;
+            }
+
+            .modal-body {
+                padding: 25px;
+            }
+
+            .modal-image {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .vision-grid,
+            .products-grid,
+            .catalog-grid,
+            .news-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .search-sort-container {
+                flex-direction: column;
+            }
+
+            .search-box,
+            .sort-select {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .modal-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .modal-header {
+                padding: 20px;
+            }
+
+            .modal-header h3 {
+                font-size: 1.5rem;
+            }
+
+            .contact-form {
+                padding: 30px 20px;
+            }
+
+            .info-card {
+                padding: 25px 20px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .loading-overlay,
+            .success-message,
+            .mobile-menu-btn,
+            .theme-toggle,
+            .back-to-top {
+                display: none !important;
+            }
+
+            body {
+                color: #000;
+                background: #fff;
+            }
+
+            .btn,
+            .catalog-controls,
+            .contact-form,
+            .newsletter-form {
+                display: none;
+            }
+
+            section {
+                padding: 40px 0;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="loader-inner"></div>
+            <div class="loader-logo">
+                <i class="fas fa-brain"></i>
+            </div>
+        </div>
+        <p style="margin-top: 30px; color: var(--primary); font-size: 1.2rem; font-weight: 600;">Loading VisionCore...</p>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i>
+        <span id="successText">Message sent successfully!</span>
+    </div>
+
+    <!-- Back to Top -->
+    <a href="#hero" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#hero" class="logo">
+                    <i class="fas fa-brain"></i>
+                    VisionCore<span> Technologies</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#hero" class="active">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#products">Products</a>
+                    <a href="#catalog">Catalog</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#news">News</a>
+                    <a href="#team">Team</a>
+                    <a href="#contact">Contact</a>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div id="particles-js"></div>
+        
+        <div class="floating-element floating-1"></div>
+        <div class="floating-element floating-2"></div>
+        <div class="floating-element floating-3"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-aos="fade-up" data-aos-delay="100">VisionCore Technologies</h1>
+                <div class="tagline" data-aos="fade-up" data-aos-delay="200">
+                    <span>Engineering Intelligence. </span>
+                    <span class="typing-text" id="typingText"></span>
+                </div>
+                <div class="hero-btns" data-aos="fade-up" data-aos-delay="300">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-play-circle"></i>
+                        Request Demo
+                    </a>
+                    <a href="#products" class="btn btn-secondary">
+                        <i class="fas fa-rocket"></i>
+                        Explore Products
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" style="padding: 60px 0;">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-text">Projects Completed</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number" data-count="200">0</div>
+                    <div class="stat-text">Happy Clients</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number" data-count="15">0</div>
+                    <div class="stat-text">Countries Served</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-number" data-count="24">0</div>
+                    <div class="stat-text">/7 Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Our Vision</h2>
+                <p>Pioneering high-tech solutions for education, security, gaming, and healthcare with offline intelligence at the core. Based in Uganda, serving the world.</p>
+            </div>
+            
+            <div class="vision-grid">
+                <div class="vision-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="vision-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Developing advanced offline AI systems that work without cloud dependency, ensuring privacy, security, and reliability in any environment.</p>
+                </div>
+                
+                <div class="vision-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="vision-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Security Solutions</h3>
+                    <p>Creating next-generation security systems with real-time threat detection, facial recognition, and autonomous response capabilities.</p>
+                </div>
+                
+                <div class="vision-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="vision-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Gaming Innovation</h3>
+                    <p>Building powerful gaming hubs that deliver seamless, immersive experiences with AI-enhanced gameplay and optimized performance.</p>
+                </div>
+                
+                <div class="vision-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="vision-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Healthcare Technology</h3>
+                    <p>Revolutionizing medical diagnostics with AI-powered screening devices for early detection, prevention, and better patient outcomes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="products">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Featured Products</h2>
+                <p>Discover our cutting-edge technology solutions designed to transform industries and drive innovation.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- AI CCTV Camera -->
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-image">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>AI CCTV Cameras</h3>
+                        <p>Advanced surveillance with real-time threat detection, facial recognition, and autonomous monitoring capabilities. Works completely offline.</p>
+                        <div class="product-specs">
+                            <span class="spec-tag">4K Resolution</span>
+                            <span class="spec-tag">AI Analytics</span>
+                            <span class="spec-tag">Offline Processing</span>
+                            <span class="spec-tag">Night Vision</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openProductModal('ai-cctv')">
+                            <i class="fas fa-info-circle"></i>
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Smart Gaming Hub Server -->
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>Smart Gaming Hub Servers</h3>
+                        <p>High-performance gaming servers with AI optimization, low-latency networking, and multi-user support for competitive gaming.</p>
+                        <div class="product-specs">
+                            <span class="spec-tag">240Hz Support</span>
+                            <span class="spec-tag">AI Matchmaking</span>
+                            <span class="spec-tag">Cloud Sync</span>
+                            <span class="spec-tag">Low Latency</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openProductModal('gaming-hub')">
+                            <i class="fas fa-info-circle"></i>
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Offline AI Desktop App -->
+                <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-image">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>Offline AI Desktop App</h3>
+                        <p>Comprehensive learning platform with AI tutors, interactive simulations, and personalized learning paths without internet requirement.</p>
+                        <div class="product-specs">
+                            <span class="spec-tag">No Internet Required</span>
+                            <span class="spec-tag">Personalized Learning</span>
+                            <span class="spec-tag">Progress Tracking</span>
+                            <span class="spec-tag">Multi-language</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openProductModal('ai-desktop')">
+                            <i class="fas fa-info-circle"></i>
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Medical Screening Device -->
+                <div class="product-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="product-image">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>Medical Screening Devices</h3>
+                        <p>AI-powered diagnostic tools for early detection of medical conditions with high accuracy, reliability, and privacy protection.</p>
+                        <div class="product-specs">
+                            <span class="spec-tag">Non-Invasive</span>
+                            <span class="spec-tag">Real-time Analysis</span>
+                            <span class="spec-tag">HIPAA Compliant</span>
+                            <span class="spec-tag">Portable</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openProductModal('medical-device')">
+                            <i class="fas fa-info-circle"></i>
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Product Catalog</h2>
+                <p>Browse our complete range of innovative technology solutions and find the perfect fit for your needs.</p>
+            </div>
+            
+            <div class="catalog-controls" data-aos="fade-up">
+                <div class="catalog-filters">
+                    <button class="filter-btn active" data-filter="all">All Products</button>
+                    <button class="filter-btn" data-filter="security">AI Security</button>
+                    <button class="filter-btn" data-filter="gaming">Gaming</button>
+                    <button class="filter-btn" data-filter="education">Education</button>
+                    <button class="filter-btn" data-filter="healthcare">Healthcare</button>
+                    <button class="filter-btn" data-filter="other">Other</button>
+                </div>
+                
+                <div class="search-sort-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search products by name, description, or specs...">
+                    </div>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="name">Sort by Name</option>
+                        <option value="category">Sort by Category</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest First</option>
+                        <option value="price">Price (Low to High)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="catalog-grid" id="catalogGrid">
+                <!-- Products loaded via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Client Testimonials</h2>
+                <p>See what industry leaders and satisfied clients say about VisionCore Technologies.</p>
+            </div>
+            
+            <div class="testimonials-slider" data-aos="fade-up">
+                <div class="testimonials-container" id="testimonialsContainer">
+                    <!-- Testimonials loaded via JavaScript -->
+                </div>
+                
+                <div class="slider-controls">
+                    <button class="slider-btn prev-btn" aria-label="Previous testimonial">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn next-btn" aria-label="Next testimonial">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="slider-dots" id="sliderDots">
+                    <!-- Dots generated via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Latest Updates</h2>
+                <p>Stay informed about our latest advancements, company news, and industry insights.</p>
+            </div>
+            
+            <div class="news-grid">
+                <div class="news-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="news-image">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="news-content">
+                        <h4>New AI Algorithm Breakthrough</h4>
+                        <p class="news-date"><i class="far fa-calendar"></i> June 15, 2023</p>
+                        <p>Our research team has developed a revolutionary AI algorithm that processes data 5x faster while using 60% less power. This breakthrough enables more efficient offline AI solutions.</p>
+                        <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="news-image">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="news-content">
+                        <h4>VisionCore Wins Innovation Award</h4>
+                        <p class="news-date"><i class="far fa-calendar"></i> May 28, 2023</p>
+                        <p>Recognized for our groundbreaking offline AI technology at the Global Tech Innovation Summit 2023. This award highlights our commitment to innovative solutions.</p>
+                        <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="news-image">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="news-content">
+                        <h4>Partnership with Leading University</h4>
+                        <p class="news-date"><i class="far fa-calendar"></i> April 12, 2023</p>
+                        <p>Announcing a new research partnership to develop next-generation educational AI tools for STEM learning, making quality education accessible to all.</p>
+                        <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Meet Our Team</h2>
+                <p>Dedicated professionals driving innovation in AI technology from Uganda to the world.</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-avatar">BA</div>
+                    <h4>Bakesiima Anold</h4>
+                    <p class="team-role">Founder & CTO</p>
+                    <p class="team-bio">With over 8 years in AI research and development, Anold leads our technical vision and innovation strategy. Passionate about creating technology that works for everyone, everywhere.</p>
+                    <div class="team-social">
+                        <a href="mailto:bakesiimaanold86@gmail.com" title="Email" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="tel:+256773741858" title="Call" aria-label="Phone">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                        <a href="#" title="LinkedIn" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" title="GitHub" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-avatar">NC</div>
+                    <h4>Nuwagaba Clement</h4>
+                    <p class="team-role">Co-Founder & Lead Engineer</p>
+                    <p class="team-bio">Clement brings expertise in hardware-software integration and system architecture. His focus is on making complex AI systems accessible and practical for real-world applications.</p>
+                    <div class="team-social">
+                        <a href="mailto:clement@visioncore.tech" title="Email" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="tel:+256773741858" title="Call" aria-label="Phone">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                        <a href="#" title="LinkedIn" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" title="Twitter" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Contact Us</h2>
+                <p>Get in touch to learn how VisionCore can transform your organization with cutting-edge AI solutions.</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-form" data-aos="fade-up" data-aos-delay="100">
+                    <form id="contactForm">
+                        <input type="text" name="honeypot" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" class="form-control" required aria-required="true">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" class="form-control" required aria-required="true">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" class="form-control" required aria-required="true">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="inquiryType">Inquiry Type *</label>
+                            <select id="inquiryType" class="form-control select-control" required aria-required="true">
+                                <option value="">Select an option</option>
+                                <option value="sales">Sales & Pricing</option>
+                                <option value="support">Technical Support</option>
+                                <option value="partnership">Business Partnership</option>
+                                <option value="career">Career Opportunities</option>
+                                <option value="feedback">Product Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company">Company / Organization</label>
+                            <input type="text" id="company" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" class="form-control" rows="6" required aria-required="true" placeholder="Tell us about your project or inquiry..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="captcha-container" id="captchaContainer">
+                                <label for="captcha">Security Check: What is 7 + 3? *</label>
+                                <input type="text" id="captcha" class="form-control" required aria-required="true" placeholder="Enter the answer">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="info-card" data-aos="fade-up" data-aos-delay="150">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Our Headquarters</h4>
+                        <p>VisionCore Technologies<br>Kampala, Uganda<br>East Africa</p>
+                        <div id="map"></div>
+                    </div>
+                    
+                    <div class="info-card" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-phone"></i>
+                        <h4>Contact Information</h4>
+                        <div class="contact-details">
+                            <p><i class="fas fa-phone-alt"></i> <a href="tel:+256773741858">+256 77 374 1858</a></p>
+                            <p><i class="fas fa-envelope"></i> <a href="mailto:bakesiimaanold86@gmail.com">bakesiimaanold86@gmail.com</a></p>
+                            <p><i class="fas fa-headset"></i> <a href="mailto:support@visioncore.tech">support@visioncore.tech</a></p>
+                            <p><i class="fas fa-globe"></i> <a href="https://visioncore.tech" target="_blank">visioncore.tech</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card" data-aos="fade-up" data-aos-delay="250">
+                        <i class="fas fa-clock"></i>
+                        <h4>Business Hours</h4>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM EAT<br>Saturday: 10:00 AM - 4:00 PM EAT<br>Sunday: Closed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        VisionCore
+                    </div>
+                    <p>Engineering intelligence that works offline, ensuring privacy, reliability, and cutting-edge performance across all industries.</p>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</p>
+                        <p><i class="fas fa-phone"></i> <a href="tel:+256773741858">+256 77 374 1858</a></p>
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:bakesiimaanold86@gmail.com">bakesiimaanold86@gmail.com</a></p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#catalog">AI Security Systems</a></li>
+                        <li><a href="#catalog">Gaming Solutions</a></li>
+                        <li><a href="#catalog">Education Tools</a></li>
+                        <li><a href="#catalog">Healthcare Devices</a></li>
+                        <li><a href="#catalog">AI Hardware</a></li>
+                        <li><a href="#catalog">Software Solutions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#news">News & Updates</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#documentation">Documentation</a></li>
+                        <li><a href="#api">API Reference</a></li>
+                        <li><a href="#support">Support Center</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#whitepapers">Whitepapers</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 VisionCore Technologies. All rights reserved. | Engineering Intelligence. Offline.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Product Details</h3>
+                <button class="close-modal" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-tabs" id="modalTabs" role="tablist">
+                <!-- Tabs generated by JavaScript -->
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Tab content loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            delay: 100
+        });
+
+        // DOM Elements
+        const header = document.getElementById('header');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const typingText = document.getElementById('typingText');
+        const backToTop = document.getElementById('backToTop');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const sortSelect = document.getElementById('sortSelect');
+        const catalogGrid = document.getElementById('catalogGrid');
+        const testimonialsContainer = document.getElementById('testimonialsContainer');
+        const sliderDots = document.getElementById('sliderDots');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        const successText = document.getElementById('successText');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        
+        // Typing effect text
+        const typingWords = ['Offline.', 'Secure.', 'Intelligent.', 'Innovative.', 'Reliable.', 'Advanced.'];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        // Enhanced Product Data for Catalog
+        const products = [
+            {
+                id: 1,
+                name: "AI CCTV Pro",
+                category: "security",
+                description: "Advanced surveillance with real-time AI threat detection and facial recognition",
+                icon: "fas fa-video",
+                popular: true,
+                new: false,
+                price: 2999,
+                specs: ["4K Resolution @ 60fps", "Facial Recognition", "Night Vision", "Weatherproof IP67", "Local AI Processing"],
+                useCases: ["Corporate Security", "Retail Surveillance", "Residential Security", "Public Safety"],
+                features: ["Real-time threat detection", "Offline processing", "Smart alerts", "Easy integration"]
+            },
+            {
+                id: 2,
+                name: "Smart Gaming Hub X",
+                category: "gaming",
+                description: "High-performance gaming server with AI optimization and low-latency networking",
+                icon: "fas fa-gamepad",
+                popular: true,
+                new: true,
+                price: 4999,
+                specs: ["240Hz Support", "AI Matchmaking", "Low Latency", "Multi-User", "Cloud Backup"],
+                useCases: ["Esports Tournaments", "Gaming Cafes", "Game Development", "Streaming"],
+                features: ["AI-powered optimization", "Real-time analytics", "Automatic updates", "Scalable architecture"]
+            },
+            {
+                id: 3,
+                name: "LearnAI Desktop Pro",
+                category: "education",
+                description: "Offline AI learning platform with personalized tutoring and interactive lessons",
+                icon: "fas fa-laptop-code",
+                popular: true,
+                new: false,
+                price: 1499,
+                specs: ["No Internet Required", "Interactive Lessons", "Progress Tracking", "Multiple Languages"],
+                useCases: ["Remote Education", "Corporate Training", "Self-paced Learning", "Special Needs"],
+                features: ["Adaptive learning paths", "AI tutor assistance", "Progress analytics", "Parent portal"]
+            },
+            {
+                id: 4,
+                name: "MediScan Pro",
+                category: "healthcare",
+                description: "AI-powered medical screening device for early detection and diagnosis",
+                icon: "fas fa-heartbeat",
+                popular: false,
+                new: true,
+                price: 8999,
+                specs: ["Non-Invasive", "Real-time Analysis", "Portable", "HIPAA Compliant", "Multi-parameter"],
+                useCases: ["Clinics", "Hospitals", "Remote Healthcare", "Preventive Care"],
+                features: ["AI diagnostics", "Data encryption", "Easy to use", "Comprehensive reporting"]
+            },
+            {
+                id: 5,
+                name: "SecureHome AI",
+                category: "security",
+                description: "Residential AI security system with smart home integration and voice control",
+                icon: "fas fa-home",
+                popular: false,
+                new: true,
+                price: 1999,
+                specs: ["Smart Home Integration", "Voice Control", "Mobile App", "24/7 Monitoring", "AI Alerts"],
+                useCases: ["Smart Homes", "Apartments", "Vacation Homes", "Elderly Care"],
+                features: ["Automated routines", "Energy saving", "Remote access", "Family sharing"]
+            },
+            {
+                id: 6,
+                name: "GameStream Pro",
+                category: "gaming",
+                description: "Cloud gaming platform with offline AI enhancement and cross-platform support",
+                icon: "fas fa-cloud",
+                popular: false,
+                new: false,
+                price: 2499,
+                specs: ["Cloud Gaming", "Offline Mode", "AI Graphics", "Cross-Platform", "Game Library"],
+                useCases: ["Cloud Gaming Services", "Mobile Gaming", "Cross-platform", "Game Testing"],
+                features: ["AI upscaling", "Game library", "Social features", "Parental controls"]
+            },
+            {
+                id: 7,
+                name: "EduBot Assistant",
+                category: "education",
+                description: "AI teaching assistant for classrooms and remote learning environments",
+                icon: "fas fa-chalkboard-teacher",
+                popular: true,
+                new: false,
+                price: 1299,
+                specs: ["Virtual Classroom", "Student Analytics", "Lesson Planning", "Parent Portal", "AI Grading"],
+                useCases: ["Classroom Assistance", "Online Tutoring", "Homework Help", "Teacher Support"],
+                features: ["Automated grading", "Progress reports", "Interactive content", "Multi-language"]
+            },
+            {
+                id: 8,
+                name: "HealthMonitor Wearable",
+                category: "healthcare",
+                description: "AI-powered wearable for continuous health monitoring and emergency alerts",
+                icon: "fas fa-watch",
+                popular: false,
+                new: true,
+                price: 699,
+                specs: ["Continuous Monitoring", "Emergency Alert", "Long Battery", "Water Resistant", "AI Analysis"],
+                useCases: ["Health Tracking", "Athlete Monitoring", "Post-operative", "Chronic Conditions"],
+                features: ["Real-time alerts", "Health insights", "Doctor connect", "Medication reminders"]
+            },
+            {
+                id: 9,
+                name: "VisionCore AI Chip",
+                category: "other",
+                description: "Dedicated AI processing chip for edge computing and IoT applications",
+                icon: "fas fa-microchip",
+                popular: true,
+                new: false,
+                price: 899,
+                specs: ["High Performance", "Low Power", "Edge Computing", "Scalable", "Secure"],
+                useCases: ["Edge Devices", "IoT Systems", "Autonomous Vehicles", "Industrial Automation"],
+                features: ["AI acceleration", "Low latency", "Secure enclave", "Easy integration"]
+            },
+            {
+                id: 10,
+                name: "DataVault Secure",
+                category: "security",
+                description: "Encrypted data storage with AI threat detection and automatic backups",
+                icon: "fas fa-database",
+                popular: false,
+                new: false,
+                price: 1599,
+                specs: ["Military Encryption", "AI Threat Detection", "Automatic Backups", "Cross-Platform", "Redundant"],
+                useCases: ["Enterprise Security", "Data Protection", "Compliance Storage", "Backup Solutions"],
+                features: ["Zero-knowledge", "AI monitoring", "Version history", "Team collaboration"]
+            }
+        ];
+
+        // Enhanced Testimonials Data
+        const testimonials = [
+            {
+                name: "Sarah Johnson",
+                role: "Security Director",
+                company: "SecureTech Corp",
+                avatar: "SJ",
+                text: "VisionCore's AI CCTV system reduced security incidents by 78% at our facilities. The offline processing ensures complete data privacy and reliability in any situation.",
+                rating: 5
+            },
+            {
+                name: "Michael Chen",
+                role: "Gaming Center Owner",
+                company: "GameHub Arena",
+                avatar: "MC",
+                text: "The Smart Gaming Hub transformed our esports arena. The AI optimization provides seamless performance even during peak hours, and our customers love it!",
+                rating: 5
+            },
+            {
+                name: "Dr. Elena Rodriguez",
+                role: "Medical Director",
+                company: "City Medical Center",
+                avatar: "ER",
+                text: "Our medical practice saw a 40% improvement in early detection rates after implementing VisionCore's screening devices. Revolutionary technology.",
+                rating: 5
+            },
+            {
+                name: "David Kato",
+                role: "Education Director",
+                company: "Tech Academy",
+                avatar: "DK",
+                text: "The LearnAI platform has made quality education accessible in remote areas. Students' performance improved by 60% in just 3 months.",
+                rating: 5
+            }
+        ];
+
+        // Initialize on DOM load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading overlay after everything loads
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+            }, 1500);
+
+            // Initialize Particles.js with enhanced config
+            particlesJS("particles-js", {
+                particles: {
+                    number: { value: 120, density: { enable: true, value_area: 1000 } },
+                    color: { value: "#00f3ff" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.6, random: true },
+                    size: { value: 4, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 180,
+                        color: "#9d4edd",
+                        opacity: 0.3,
+                        width: 1.5
+                    },
+                    move: {
+                        enable: true,
+                        speed: 3,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false,
+                        attract: { enable: true, rotateX: 600, rotateY: 1200 }
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "grab" },
+                        onclick: { enable: true, mode: "push" },
+                        resize: true
+                    },
+                    modes: {
+                        grab: { distance: 200, line_linked: { opacity: 0.5 } },
+                        push: { particles_nb: 4 }
+                    }
+                },
+                retina_detect: true
+            });
+
+            // Start typing effect
+            typeEffect();
+            
+            // Load catalog products
+            renderCatalogProducts('all');
+            
+            // Load testimonials
+            loadTestimonials();
+            
+            // Initialize map
+            initMap();
+            
+            // Initialize statistics counters
+            initCounters();
+            
+            // Check for saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                themeIcon.className = 'fas fa-sun';
+                updateParticlesTheme('light');
+            }
+            
+            // Set current year in footer
+            document.querySelector('.copyright p').innerHTML = 
+                document.querySelector('.copyright p').innerHTML.replace('2023', new Date().getFullYear());
+        });
+
+        // Typing effect
+        function typeEffect() {
+            const currentWord = typingWords[wordIndex];
+            
+            if (!isDeleting && charIndex < currentWord.length) {
+                typingText.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+                setTimeout(typeEffect, 100);
+            } else if (isDeleting && charIndex > 0) {
+                typingText.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(typeEffect, 50);
+            } else if (!isDeleting && charIndex === currentWord.length) {
+                isDeleting = true;
+                setTimeout(typeEffect, 1500);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % typingWords.length;
+                setTimeout(typeEffect, 500);
+            }
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const scrollY = window.scrollY;
+            
+            if (scrollY > 100) {
+                header.classList.add('scrolled');
+                backToTop.classList.add('visible');
+            } else {
+                header.classList.remove('scrolled');
+                backToTop.classList.remove('visible');
+            }
+            
+            // Update active nav link based on scroll position
+            updateActiveNavLink();
+        });
+
+        // Update active navigation link
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
+                
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    navLink?.classList.add('active');
+                } else {
+                    navLink?.classList.remove('active');
+                }
+            });
+        }
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+            mobileMenuBtn.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Theme toggle
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('light-mode');
+            
+            if (document.body.classList.contains('light-mode')) {
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'light');
+                updateParticlesTheme('light');
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'dark');
+                updateParticlesTheme('dark');
+            }
+        });
+
+        // Update particles theme
+        function updateParticlesTheme(theme) {
+            if (theme === 'light') {
+                particlesJS("particles-js", {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: "#0066cc" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.4, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: "#7b1fa2",
+                            opacity: 0.2,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: { enable: true, mode: "repulse" },
+                            onclick: { enable: true, mode: "push" }
+                        }
+                    }
+                });
+            } else {
+                particlesJS("particles-js", {
+                    particles: {
+                        number: { value: 120, density: { enable: true, value_area: 1000 } },
+                        color: { value: "#00f3ff" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.6, random: true },
+                        size: { value: 4, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 180,
+                            color: "#9d4edd",
+                            opacity: 0.3,
+                            width: 1.5
+                        },
+                        move: {
+                            enable: true,
+                            speed: 3,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false,
+                            attract: { enable: true, rotateX: 600, rotateY: 1200 }
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: { enable: true, mode: "grab" },
+                            onclick: { enable: true, mode: "push" },
+                            resize: true
+                        },
+                        modes: {
+                            grab: { distance: 200, line_linked: { opacity: 0.5 } },
+                            push: { particles_nb: 4 }
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+        }
+
+        // Catalog filtering
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.getAttribute('data-filter');
+                renderCatalogProducts(filter);
+            });
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', debounce(function() {
+            const searchTerm = this.value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+            filterAndSortProducts(activeFilter, searchTerm, sortSelect.value);
+        }, 300));
+
+        // Sort functionality
+        sortSelect.addEventListener('change', function() {
+            const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+            const searchTerm = searchInput.value.toLowerCase();
+            filterAndSortProducts(activeFilter, searchTerm, this.value);
+        });
+
+        // Debounce function for search
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Render catalog products
+        function renderCatalogProducts(filter, searchTerm = '', sortBy = 'name') {
+            filterAndSortProducts(filter, searchTerm, sortBy);
+        }
+
+        function filterAndSortProducts(filter, searchTerm, sortBy) {
+            let filteredProducts = filter === 'all' 
+                ? [...products] 
+                : products.filter(product => product.category === filter);
+            
+            // Apply search filter
+            if (searchTerm) {
+                filteredProducts = filteredProducts.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    product.description.toLowerCase().includes(searchTerm) ||
+                    product.specs.some(spec => spec.toLowerCase().includes(searchTerm)) ||
+                    product.useCases.some(useCase => useCase.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            // Apply sorting
+            filteredProducts.sort((a, b) => {
+                switch(sortBy) {
+                    case 'name':
+                        return a.name.localeCompare(b.name);
+                    case 'category':
+                        return a.category.localeCompare(b.category);
+                    case 'popular':
+                        return (b.popular === a.popular) ? 0 : b.popular ? -1 : 1;
+                    case 'newest':
+                        return (b.new === a.new) ? 0 : b.new ? -1 : 1;
+                    case 'price':
+                        return a.price - b.price;
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Render products
+            catalogGrid.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                catalogGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 80px 20px;" data-aos="fade-up">
+                        <i class="fas fa-search" style="font-size: 4rem; color: var(--primary); margin-bottom: 30px; opacity: 0.7;"></i>
+                        <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 2rem;">No Products Found</h3>
+                        <p style="color: #aaa; font-size: 1.2rem; max-width: 500px; margin: 0 auto;">Try adjusting your search or filter criteria. Can't find what you need? <a href="#contact" style="color: var(--primary); text-decoration: none;">Contact us</a> for custom solutions.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredProducts.forEach((product, index) => {
+                const productCard = document.createElement('div');
+                productCard.className = 'catalog-item';
+                productCard.setAttribute('data-aos', 'fade-up');
+                productCard.setAttribute('data-aos-delay', (index % 3) * 100);
+                productCard.setAttribute('data-category', product.category);
+                
+                productCard.innerHTML = `
+                    <div class="catalog-item-image">
+                        <i class="${product.icon}"></i>
+                        ${product.new ? '<span class="catalog-badge new-badge">NEW</span>' : ''}
+                        ${product.popular ? '<span class="catalog-badge popular-badge">POPULAR</span>' : ''}
+                    </div>
+                    <div class="catalog-item-content">
+                        <h4>${product.name}</h4>
+                        <p>${product.description}</p>
+                        <div class="catalog-price">$${product.price.toLocaleString()}</div>
+                        <div class="product-specs">
+                            ${product.specs.slice(0, 3).map(spec => `<span class="spec-tag">${spec}</span>`).join('')}
+                        </div>
+                        <button class="btn btn-primary" onclick="openCatalogProductModal(${product.id})" style="margin-top: auto;">
+                            <i class="fas fa-eye"></i>
+                            View Details
+                        </button>
+                    </div>
+                `;
+                
+                catalogGrid.appendChild(productCard);
+            });
+            
+            // Re-initialize AOS for new elements
+            AOS.refresh();
+        }
+
+        // Load testimonials
+        function loadTestimonials() {
+            testimonialsContainer.innerHTML = '';
+            sliderDots.innerHTML = '';
+            
+            testimonials.forEach((testimonial, index) => {
+                // Create testimonial card
+                const testimonialCard = document.createElement('div');
+                testimonialCard.className = 'testimonial-card';
+                
+                // Generate star rating
+                const stars = '★'.repeat(testimonial.rating) + '☆'.repeat(5 - testimonial.rating);
+                
+                testimonialCard.innerHTML = `
+                    <div class="testimonial-avatar">${testimonial.avatar}</div>
+                    <i class="fas fa-quote-left"></i>
+                    <p class="testimonial-text">"${testimonial.text}"</p>
+                    <div class="testimonial-rating">${stars}</div>
+                    <p class="testimonial-author">${testimonial.name}</p>
+                    <p class="testimonial-role">${testimonial.role} • ${testimonial.company}</p>
+                `;
+                
+                testimonialsContainer.appendChild(testimonialCard);
+                
+                // Create slider dot
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${index === 0 ? 'active' : ''}`;
+                dot.setAttribute('data-index', index);
+                dot.addEventListener('click', () => goToTestimonial(index));
+                sliderDots.appendChild(dot);
+            });
+            
+            currentTestimonial = 0;
+            startAutoSlide();
+        }
+
+        // Testimonial slider functionality
+        let currentTestimonial = 0;
+        let autoSlideInterval;
+
+        function startAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => {
+                goToTestimonial((currentTestimonial + 1) % testimonials.length);
+            }, 5000);
+        }
+
+        function goToTestimonial(index) {
+            currentTestimonial = index;
+            testimonialsContainer.style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update active dot
+            document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            
+            // Restart auto slide timer
+            startAutoSlide();
+        }
+
+        prevBtn.addEventListener('click', () => {
+            goToTestimonial((currentTestimonial - 1 + testimonials.length) % testimonials.length);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            goToTestimonial((currentTestimonial + 1) % testimonials.length);
+        });
+
+        // Contact form submission
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Honeypot check
+            const honeypot = this.querySelector('[name="honeypot"]').value;
+            if (honeypot) {
+                return;
+            }
+            
+            // CAPTCHA validation
+            const captchaInput = document.getElementById('captcha');
+            if (captchaInput.value !== '10') {
+                showSuccessMessage('Please enter the correct answer to the security question.', 'error');
+                captchaInput.focus();
+                return;
+            }
+            
+            // Get form values
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                inquiryType: document.getElementById('inquiryType').value,
+                company: document.getElementById('company').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            // In a real application, you would send this to a server
+            // For demo purposes, we'll simulate an API call
+            simulateFormSubmission(formData);
+        });
+
+        function simulateFormSubmission(formData) {
+            // Show loading state
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Reset form
+                contactForm.reset();
+                
+                // Show success message
+                showSuccessMessage('Thank you for your message! We\'ll get back to you within 24 hours.', 'success');
+                
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Log form data (in real app, this would be sent to server)
+                console.log('Form submitted:', formData);
+            }, 1500);
+        }
+
+        function showSuccessMessage(message, type = 'success') {
+            successText.textContent = message;
+            successMessage.style.background = type === 'error' 
+                ? 'linear-gradient(135deg, var(--accent), #ff4d4d)' 
+                : 'linear-gradient(135deg, var(--primary), var(--secondary))';
+            successMessage.classList.add('show');
+            
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        // Initialize map
+        function initMap() {
+            const kampala = [0.3136, 32.5811];
+            const map = L.map('map').setView(kampala, 13);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+            
+            // Custom icon
+            const customIcon = L.divIcon({
+                className: 'custom-marker',
+                html: '<i class="fas fa-map-marker-alt" style="color: var(--primary); font-size: 2.5rem; text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);"></i>',
+                iconSize: [40, 40],
+                iconAnchor: [20, 40]
+            });
+            
+            L.marker(kampala, { icon: customIcon })
+                .addTo(map)
+                .bindPopup(`
+                    <div style="font-family: 'Exo 2', sans-serif;">
+                        <strong style="color: var(--primary);">VisionCore Technologies</strong><br>
+                        <span style="color: #666;">Kampala, Uganda</span><br>
+                        <small style="color: #888;">East Africa's AI Innovation Hub</small>
+                    </div>
+                `)
+                .openPopup();
+        }
+
+        // Statistics counter animation
+        function initCounters() {
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const statNumber = entry.target.querySelector('.stat-number');
+                        const target = parseInt(statNumber.getAttribute('data-count'));
+                        animateCounter(statNumber, target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statCards.forEach(card => observer.observe(card));
+        }
+
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current);
+            }, 20);
+        }
+
+        // Product modals with tabs
+        const tabTitles = ['Overview', 'Specifications', 'Use Cases', 'Features', 'Pricing'];
+
+        function openProductModal(productId) {
+            const modal = document.getElementById('productModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalTabs = document.getElementById('modalTabs');
+            const modalBody = document.getElementById('modalBody');
+            
+            // Enhanced product details
+            const productDetails = {
+                'ai-cctv': {
+                    title: 'AI CCTV Pro Security System',
+                    image: 'video',
+                    overview: `
+                        <h4>Advanced Surveillance with Offline AI Processing</h4>
+                        <p>Our AI CCTV Pro system provides enterprise-grade security with complete privacy. Unlike cloud-based systems, all processing happens locally on the device, ensuring no data leaves your premises.</p>
+                        <p>With our proprietary AI algorithms, the system can detect anomalies, recognize faces and license plates, and even predict potential security threats before they happen.</p>
+                        <div style="margin-top: 30px; padding: 20px; background: rgba(0, 243, 255, 0.1); border-radius: 8px;">
+                            <h5 style="color: var(--primary); margin-bottom: 10px;">Key Benefits:</h5>
+                            <ul style="color: #ccc; margin-left: 20px;">
+                                <li>Complete data privacy with local processing</li>
+                                <li>Real-time threat detection with 99.8% accuracy</li>
+                                <li>Reduced bandwidth requirements</li>
+                                <li>Works in areas with limited internet connectivity</li>
+                            </ul>
+                        </div>
+                    `,
+                    specs: [
+                        "4K Ultra HD Resolution @ 60fps",
+                        "Real-time Threat Detection with 99.8% accuracy",
+                        "Advanced Facial Recognition for up to 10,000 faces",
+                        "License Plate Reading in multiple formats",
+                        "Night Vision up to 100ft with infrared",
+                        "Weatherproof IP67 Rating",
+                        "Local Storage up to 2TB",
+                        "Power over Ethernet (PoE) support",
+                        "Wide 120° Field of View",
+                        "Two-way audio communication"
+                    ],
+                    useCases: [
+                        "Corporate office security and access control",
+                        "Retail store loss prevention",
+                        "Educational institution campus security",
+                        "Government facility perimeter protection",
+                        "Residential home security systems",
+                        "Public space surveillance and monitoring",
+                        "Industrial site safety compliance",
+                        "Transportation hub security"
+                    ],
+                    features: [
+                        "Smart motion detection with AI filtering",
+                        "Automatic people counting",
+                        "Heat mapping for traffic analysis",
+                        "Intrusion detection zones",
+                        "Cross-line detection",
+                        "Object left/removed detection",
+                        "Audio detection and analysis",
+                        "Mobile app with push notifications"
+                    ],
+                    pricing: `
+                        <h4>Flexible Pricing Options</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                            <div style="background: rgba(0, 243, 255, 0.1); padding: 20px; border-radius: 8px;">
+                                <h5 style="color: var(--primary); margin-bottom: 10px;">Basic Package</h5>
+                                <div style="font-size: 2rem; font-weight: bold; color: var(--primary); margin-bottom: 10px;">$2,999</div>
+                                <ul style="color: #ccc; font-size: 0.9rem;">
+                                    <li>2 AI CCTV Cameras</li>
+                                    <li>Local NVR with 1TB storage</li>
+                                    <li>Basic AI features</li>
+                                    <li>1-year warranty</li>
+                                </ul>
+                            </div>
+                            <div style="background: rgba(157, 78, 221, 0.1); padding: 20px; border-radius: 8px;">
+                                <h5 style="color: var(--secondary); margin-bottom: 10px;">Professional Package</h5>
+                                <div style="font-size: 2rem; font-weight: bold; color: var(--secondary); margin-bottom: 10px;">$5,999</div>
+                                <ul style="color: #ccc; font-size: 0.9rem;">
+                                    <li>4 AI CCTV Cameras</li>
+                                    <li>Advanced NVR with 4TB storage</li>
+                                    <li>Full AI feature set</li>
+                                    <li>3-year warranty</li>
+                                    <li>Professional installation</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 30px;">
+                            <a href="#contact" class="btn btn-primary" onclick="closeModal()">Request Custom Quote</a>
+                        </div>
+                    `
+                },
+                // Add other product details similarly...
+            };
+
+            if (productDetails[productId]) {
+                const product = productDetails[productId];
+                modalTitle.textContent = product.title;
+                
+                // Create tabs
+                modalTabs.innerHTML = tabTitles.map((title, index) => 
+                    `<button class="tab-btn ${index === 0 ? 'active' : ''}" data-tab="${index}">${title}</button>`
+                ).join('');
+                
+                // Create tab content
+                modalBody.innerHTML = `
+                    <div class="modal-image">
+                        <i class="fas fa-${product.image}"></i>
+                    </div>
+                    <div class="tab-content active" data-tab="0">
+                        ${product.overview}
+                    </div>
+                    <div class="tab-content" data-tab="1">
+                        <h4>Technical Specifications</h4>
+                        <ul style="color: #ccc; line-height: 1.8;">
+                            ${product.specs.map(spec => `<li>${spec}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="tab-content" data-tab="2">
+                        <h4>Common Use Cases</h4>
+                        <ul style="color: #ccc; line-height: 1.8;">
+                            ${product.useCases.map(useCase => `<li>${useCase}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="tab-content" data-tab="3">
+                        <h4>Key Features</h4>
+                        <ul style="color: #ccc; line-height: 1.8;">
+                            ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="tab-content" data-tab="4">
+                        ${product.pricing}
+                    </div>
+                `;
+                
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                
+                // Add tab click handlers
+                modalTabs.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const tabIndex = this.getAttribute('data-tab');
+                        
+                        // Update active tab
+                        modalTabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Show corresponding content
+                        modalBody.querySelectorAll('.tab-content').forEach(content => {
+                            content.classList.remove('active');
+                        });
+                        modalBody.querySelector(`.tab-content[data-tab="${tabIndex}"]`).classList.add('active');
+                    });
+                });
+            }
+        }
+
+        function openCatalogProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const modal = document.getElementById('productModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalTabs = document.getElementById('modalTabs');
+            const modalBody = document.getElementById('modalBody');
+            
+            if (product) {
+                modalTitle.textContent = product.name;
+                
+                // Create tabs
+                modalTabs.innerHTML = tabTitles.map((title, index) => 
+                    `<button class="tab-btn ${index === 0 ? 'active' : ''}" data-tab="${index}">${title}</button>`
+                ).join('');
+                
+                // Create tab content
+                modalBody.innerHTML = `
+                    <div class="modal-image">
+                        <i class="${product.icon}"></i>
+                    </div>
+                    <div class="tab-content active" data-tab="0">
+                        <h4>${product.description}</h4>
+                        <p>This ${product.category} product represents the cutting edge of technology from VisionCore. With our proprietary offline AI processing, you get enterprise-grade performance without cloud dependency.</p>
+                        <p>Designed for real-world applications, this solution combines advanced AI capabilities with practical usability for professionals across industries.</p>
+                        <div style="margin-top: 30px; padding: 20px; background: rgba(0, 243, 255, 0.1); border-radius: 8px;">
+                            <h5 style="color: var(--primary); margin-bottom: 10px;">Why Choose This Product?</h5>
+                            <ul style="color: #ccc; margin-left: 20px;">
+                                <li>Works completely offline - no internet required</li>
+                                <li>Enterprise-grade security and privacy</li>
+                                <li>Scalable from small to large deployments</li>
+                                <li>24/7 technical support included</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tab-content" data-tab="1">
+                        <h4>Technical Specifications</h4>
+                        <ul style="color: #ccc; line-height: 1.8;">
+                            ${product.specs.map(spec => `<li>${spec}</li>`).join('')}
+                            <li>24/7 technical support included</li>
+                            <li>Regular software updates via secure offline packages</li>
+                            <li>Comprehensive documentation and training materials</li>
+                            <li>Customizable to meet specific organizational needs</li>
+                            <li>Scalable from small implementations to enterprise-wide deployment</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" data-tab="2">
+                        <h4>Common Use Cases</h4>
+                        <ul style="color: #ccc; line-height: 1.8;">
+                            ${product.useCases.map(useCase => `<li>${useCase}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="tab-content" data-tab="3">
+                        <h4>Key Features</h4>
+                        <ul style="color: #ccc; line-height: 1.8;">
+                            ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                            <li>User-friendly interface with comprehensive dashboard</li>
+                            <li>Multi-user access with role-based permissions</li>
+                            <li>Automatic backup and recovery systems</li>
+                            <li>Cross-platform compatibility</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" data-tab="4">
+                        <h4>Pricing Information</h4>
+                        <div style="text-align: center; margin: 40px 0;">
+                            <div style="font-size: 3.5rem; font-weight: bold; color: var(--primary); margin-bottom: 20px;">
+                                $${product.price.toLocaleString()}
+                            </div>
+                            <p style="color: #ccc; margin-bottom: 30px;">Base price includes standard features and 1-year support</p>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                            <div>
+                                <h5 style="color: var(--primary); margin-bottom: 15px;">What's Included:</h5>
+                                <ul style="color: #ccc;">
+                                    <li>Full product license</li>
+                                    <li>1-year technical support</li>
+                                    <li>Regular software updates</li>
+                                    <li>Basic training materials</li>
+                                    <li>Online documentation</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 style="color: var(--primary); margin-bottom: 15px;">Optional Add-ons:</h5>
+                                <ul style="color: #ccc;">
+                                    <li>Extended support packages</li>
+                                    <li>Custom development</li>
+                                    <li>Professional installation</li>
+                                    <li>Advanced training</li>
+                                    <li>Priority support</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <a href="#contact" class="btn btn-primary" onclick="closeModal()">
+                                <i class="fas fa-shopping-cart"></i>
+                                Request Custom Quote
+                            </a>
+                        </div>
+                    </div>
+                `;
+                
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                
+                // Add tab click handlers
+                modalTabs.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const tabIndex = this.getAttribute('data-tab');
+                        
+                        // Update active tab
+                        modalTabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Show corresponding content
+                        modalBody.querySelectorAll('.tab-content').forEach(content => {
+                            content.classList.remove('active');
+                        });
+                        modalBody.querySelector(`.tab-content[data-tab="${tabIndex}"]`).classList.add('active');
+                    });
+                });
+            }
+        }
+
+        // Function to close modal
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('productModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Easter egg: Konami code
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.key);
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            
+            if (konamiCode.join('') === konamiSequence.join('')) {
+                // Trigger easter egg
+                document.body.style.animation = 'rainbow 5s infinite';
+                showSuccessMessage('🎉 Konami Code Activated! Welcome to VisionCore Secret Mode!', 'success');
+                
+                // Create particle explosion
+                for (let i = 0; i < 150; i++) {
+                    createParticle();
+                }
+                
+                konamiCode = [];
+            }
+        });
+
+        // Easter egg particle explosion
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = '15px';
+            particle.style.height = '15px';
+            particle.style.background = getRandomColor();
+            particle.style.borderRadius = '50%';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = '0';
+            particle.style.zIndex = '9999';
+            particle.style.pointerEvents = 'none';
+            particle.style.boxShadow = '0 0 20px currentColor';
+            document.body.appendChild(particle);
+            
+            const animation = particle.animate([
+                { 
+                    transform: 'translateY(0) rotate(0deg) scale(1)', 
+                    opacity: 1 
+                },
+                { 
+                    transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg) scale(0)`, 
+                    opacity: 0 
+                }
+            ], {
+                duration: 2000 + Math.random() * 2000,
+                easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+            });
+            
+            animation.onfinish = () => {
+                particle.remove();
+            };
+        }
+
+        function getRandomColor() {
+            const colors = ['#00f3ff', '#ff006e', '#9d4edd', '#ffbe0b', '#fb5607', '#3a86ff', '#ff006e'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Add rainbow animation for easter egg
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rainbow {
+                0% { filter: hue-rotate(0deg); }
+                100% { filter: hue-rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Lazy loading for images
+        const lazyImages = document.querySelectorAll('.news-image img');
+        
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    observer.unobserve(img);
+                }
+            });
+        }, {
+            rootMargin: '50px 0px',
+            threshold: 0.1
+        });
+        
+        lazyImages.forEach(img => {
+            imageObserver.observe(img);
+        });
+
+        // Performance optimization: Defer non-critical images
+        window.addEventListener('load', function() {
+            const deferImages = document.querySelectorAll('img[data-src]');
+            deferImages.forEach(img => {
+                img.src = img.dataset.src;
+            });
+        });
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add intersection observer for lazy loading sections
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('loaded');
+                    sectionObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('section').forEach(section => {
+            sectionObserver.observe(section);
+        });
+
+        // Add keyboard navigation support
+        document.addEventListener('keydown', function(e) {
+            // Tab navigation enhancement
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-navigation');
+            }
+        });
+
+        document.addEventListener('click', function() {
+            document.body.classList.remove('keyboard-navigation');
+        });
+
+        // Add print styles enhancement
+        window.addEventListener('beforeprint', function() {
+            document.body.classList.add('printing');
+        });
+
+        window.addEventListener('afterprint', function() {
+            document.body.classList.remove('printing');
+        });
+
+        // Error handling for failed resources
+        window.addEventListener('error', function(e) {
+            console.warn('Resource failed to load:', e.target.src || e.target.href);
+            // You could implement fallback behavior here
+        }, true);
+
+        // Service Worker registration (for PWA capabilities)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js').then(function(registration) {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                }, function(err) {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+
+        // Add touch device detection for better UX
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        if (isTouchDevice) {
+            document.body.classList.add('touch-device');
+        }
+
+        // Performance monitoring
+        window.addEventListener('load', function() {
+            const loadTime = window.performance.timing.domContentLoadedEventEnd - window.performance.timing.navigationStart;
+            console.log(`Page loaded in ${loadTime}ms`);
+            
+            if (loadTime > 3000) {
+                console.warn('Page load time is high. Consider optimizing assets.');
+            }
+        });
+    </script>
+</body>
+</html>
